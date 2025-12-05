@@ -12,6 +12,13 @@ A service that uses LLM models to evaluate Jira backlog items for completeness a
 - **Flexible LLM Integration**: Designed to support multiple LLM providers (currently Gemini, easily extensible)
 - **Comprehensive Evaluation**: Checks multiple aspects of backlog item quality
 - **INVEST Principle Validation**: Ensures user stories meet industry best practices
+- **Jira Integration**: Fetch backlog items directly from Jira
+- **Proxy Support**: Works behind corporate firewalls/proxies
+- **Auto Model Fallback**: Automatically tries alternative models if one isn't available
+
+## Quick Start
+
+For a quick setup guide, see [QUICK_START.md](QUICK_START.md)
 
 ## Installation
 
@@ -20,11 +27,51 @@ A service that uses LLM models to evaluate Jira backlog items for completeness a
 pip install -r requirements.txt
 ```
 
-2. Set up environment variables:
-```bash
-# Create a .env file with your Gemini API key
-echo "GEMINI_API_KEY=your_gemini_api_key_here" > .env
-```
+2. Configure your Gemini API key (choose one method):
+
+   **Method 1: Using .env file (Recommended)**
+   ```bash
+   # Copy the template file
+   cp env.template .env
+   
+   # Edit .env and replace 'your_gemini_api_key_here' with your actual API key
+   # On Windows PowerShell:
+   notepad .env
+   # On Linux/Mac:
+   nano .env
+   ```
+   
+   **Method 2: Set environment variable directly**
+   ```bash
+   # Windows PowerShell:
+   $env:GEMINI_API_KEY="your_actual_api_key_here"
+   
+   # Windows CMD:
+   set GEMINI_API_KEY=your_actual_api_key_here
+   
+   # Linux/Mac:
+   export GEMINI_API_KEY=your_actual_api_key_here
+   ```
+   
+   **Method 3: Pass API key directly in code**
+   ```python
+   provider = GeminiProvider(api_key="your_actual_api_key_here")
+   ```
+   
+   > **Note:** Get your Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+   
+   **Important:** If you're behind a firewall/proxy, also add:
+   ```env
+   HTTPS_PROXY=http://127.0.0.1:7897
+   HTTP_PROXY=http://127.0.0.1:7897
+   ```
+   (Replace with your actual proxy port)
+   
+   **Model Configuration:** Use latest models (gemini-pro is deprecated):
+   ```env
+   GEMINI_MODEL=gemini-2.5-flash
+   ```
+   Run `python list_gemini_models.py` to see all available models.
 
 Or install as a package:
 ```bash
