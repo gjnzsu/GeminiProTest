@@ -2,7 +2,7 @@
 Data models for Jira backlog evaluation.
 """
 
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, Field
 
 
@@ -54,4 +54,14 @@ class EvaluationResult(BaseModel):
     recommendations: list[str] = Field(default_factory=list, description="Recommendations for improvement")
     
     raw_llm_response: Optional[str] = Field(None, description="Raw response from LLM for debugging")
+
+
+class AgentEvaluationResult(EvaluationResult):
+    """Extended evaluation result with agent framework details."""
+    
+    agent_results: Dict[str, Any] = Field(default_factory=dict, description="Detailed results from each agent")
+    execution_metadata: Dict[str, Any] = Field(default_factory=dict, description="Execution metadata (timing, agents used, etc.)")
+    component_scores: Dict[str, float] = Field(default_factory=dict, description="Scores for individual components")
+    quality_grade: Optional[str] = Field(None, description="Letter grade (A-F)")
+    quality_level: Optional[str] = Field(None, description="Quality level description")
 
